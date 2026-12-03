@@ -2,7 +2,7 @@ import time
 from tqdm import tqdm
 
 from django.test import client
-from p3270.p3270 import P3270Client
+from p3270 import P3270Client
 
 from .utils import add_heading
 from .Login import Login

@@ -6,6 +6,7 @@ from p3270 import P3270Client
 
 from TestCases.Login import Login
 
+from TestCases.TC import test_case
 from TestCases.TC_02 import test_case_2
 from TestCases.TC_03_05 import test_case_3_5
 from TestCases.TC_04_06 import test_case_4_6
@@ -32,6 +33,15 @@ from TestCases.TC_29_30 import test_case_29_30
 from TestCases.TC_31 import test_case_31
 from TestCases.TC_32 import test_case_32
 from TestCases.TC_33_34 import test_case_33_34
+from TestCases.TC_35 import test_case_35
+from TestCases.TC_36 import test_case_36
+from TestCases.TC_45 import test_case_45
+from TestCases.TC_52_53 import test_case_52_53
+from TestCases.TC_54 import test_case_54
+from TestCases.TC_55 import test_case_55
+from TestCases.TC_57 import test_case_57
+from TestCases.TC_58 import test_case_58
+from TestCases.TC_59 import test_case_59
 
 load_dotenv(
     override=True
@@ -45,6 +55,7 @@ Password = os.getenv("PASSWORD")
 def main():
     my_client = P3270Client(hostName=Hostname)
 
+    # test_case(my_client, Username, Password)
     # test_case_2(my_client, Username, Password)
     # test_case_3_5(my_client, Username, Password)
     # test_case_4_6(my_client, Username, Password)
@@ -70,7 +81,16 @@ def main():
     # test_case_29_30(my_client, Username, Password)
     # test_case_31(my_client, Username, Password)
     # test_case_32(my_client, Username, Password)
-    test_case_33_34(my_client, Username, Password)
+    # test_case_33_34(my_client, Username, Password)
+    # test_case_35(my_client, Username, Password)
+    # test_case_36(my_client, Username, Password)
+    # test_case_45(my_client, Username, Password)
+    # test_case_52_53(my_client, Username, Password)
+    # test_case_54(my_client, Username, Password)
+    # test_case_55(my_client, Username, Password)
+    # test_case_57(my_client, Username, Password)
+    # test_case_58(my_client, Username, Password)
+    test_case_59(my_client, Username, Password)
 
 
 if __name__ == "__main__":

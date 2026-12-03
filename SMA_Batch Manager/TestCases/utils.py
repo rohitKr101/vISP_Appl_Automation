@@ -10,48 +10,76 @@ def add_heading(file_name, heading):
         )
 
 
-def fetch_ExpectedDate(client, file_path):
-    # Fetch the expected date from the mainframe screen
-    today = datetime.today()
+def fetch_ExpectedDate(client, file_path, expected_date=None):
+    # Use provided date or default to current date
+    if expected_date is None:
+        expected_date = datetime.today()
+
+    # Convert date into required format
+    if isinstance(expected_date, str):
+        expected_date = datetime.strptime(expected_date, "%d/%m/%Y")
 
     # IST date and time
-    mmdate = today.strftime("%m")
-    dddate = today.strftime("%d")
-    yydate = "20" + today.strftime("%y")
+    mmdate = expected_date.strftime("%m")
+    dddate = expected_date.strftime("%d")
+    yydate = "20" + expected_date.strftime("%y")
 
-    screen = client.getScreen()
-    rows = screen.splitlines()
+    print(f"Expected Date: {mmdate}/{dddate}/{yydate}")
 
-    print(f"Today: {mmdate}/{dddate}/{yydate}")
+    def search_batch():
+        screen = client.getScreen()
+        rows = screen.splitlines()
 
-    # Search for today's batch
-    target_row = None
-    batch_count = None
+        for row in range(6, 16):
 
-    for row in range(6, 16):
+            if row >= len(rows):
+                break  # Prevent index out of range error
 
-        line = rows[row - 1]
+            line = rows[row - 1]
 
-        month = line[15:17].strip()  # Columns 16-17
-        day = line[18:20].strip()  # Columns 19-20
-        year = line[21:25].strip()  # Columns 22-25
+            month = line[15:17].strip()  # Columns 16-17
+            day = line[18:20].strip()  # Columns 19-20
+            year = line[21:25].strip()  # Columns 22-25
 
-        # Change the condition to match the expected date format
-        if month == mmdate and day == dddate and year == yydate:
-            target_row = row
-            batch_count = line[32:35].strip()  # Columns 33-35
-            print(f"Row {row}: {month}/{day}/{year}")
+            # Change the condition to match the expected date format
+            if month == mmdate and day == dddate and year == yydate:
+                tgt_row = row
+                bch_count = line[32:35].strip()  # Columns 33-35
+                print(f"Date Found: {month}/{day}/{year}")
+                return tgt_row, bch_count
+
+        return None, None  # Return None if no match is found
+
+    # Maximum number of screens to search
+    max_screens = 2
+    found = False
+
+    for screen_no in range(max_screens):
+
+        print(f"\nSearching screen {screen_no + 1}...")
+
+        row, count = search_batch()
+        print(f"Row: {row}, Count: {count}")
+
+        if row is not None:
+            found = True
             break
 
-    # If no batch found
-    if target_row is None:
-        print("Today's batch not found.")
-    else:
-        print(f"Today's batch found on row {target_row}")
-        print(f"Number of items = {batch_count}")
+        print(f"Batch not found on screen {screen_no + 1}")
 
-        # Move cursor to target row (Assumes cursor starts on row 6)
-        moves = target_row - 6
+        # Move to the next screen
+        if screen_no < max_screens - 1:
+            for _ in range(10):
+                client.sendTab()
+                time.sleep(1)
+
+    if found:
+
+        print(f"\nToday's batch found on row {row}")
+        print(f"Number of items = {count}")
+
+        # Move cursor to the target row
+        moves = row - 6
 
         for _ in range(moves):
             client.sendTab()
@@ -63,4 +91,8 @@ def fetch_ExpectedDate(client, file_path):
 
         print("Batch opened successfully.")
 
+    else:
+        print(f"\nToday's batch not found after searching {max_screens} screens.")
+
+    # Save the final screen
     client.saveScreen(file_path, dataType="txt")
