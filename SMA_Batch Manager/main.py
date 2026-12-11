@@ -53,6 +53,13 @@ from TestCases.TC_78 import test_case_78
 from TestCases.TC_79 import test_case_79
 from TestCases.TC_80 import test_case_80
 from TestCases.TC_81 import test_case_81
+from TestCases.TC_82 import test_case_82
+from TestCases.TC_83 import test_case_83
+from TestCases.TC_84 import test_case_84
+from TestCases.TC_85 import test_case_85
+from TestCases.TC_86 import test_case_86
+from TestCases.TC_87 import test_case_87
+from TestCases.TC_88 import test_case_88
 
 load_dotenv(
     override=True
@@ -111,8 +118,15 @@ def main():
     # test_case_77(my_client, Username, Password)
     # test_case_78(my_client, Username, Password)
     # test_case_79(my_client, Username, Password)
-    test_case_80(my_client, Username, Password)
-    test_case_81(my_client, Username, Password)
+    # test_case_80(my_client, Username, Password)
+    # test_case_81(my_client, Username, Password)
+    # test_case_82(my_client, Username, Password)
+    # test_case_83(my_client, Username, Password)
+    # test_case_84(my_client, Username, Password)
+    # test_case_85(my_client, Username, Password)
+    # test_case_86(my_client, Username, Password)
+    # test_case_87(my_client, Username, Password)
+    test_case_88(my_client, Username, Password)
 
 
 if __name__ == "__main__":

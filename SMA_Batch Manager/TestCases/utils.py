@@ -13,16 +13,16 @@ def add_heading(file_name, heading):
 def fetch_ExpectedDate(client, file_path, expected_date=None):
     # Use provided date or default to current date
     if expected_date is None:
-        expected_date = datetime.today()
+        expected_date = datetime.today().strftime(
+            "%m/%d/%Y"
+        )  # Default to current date in mm/dd/yyyy format
 
     # Convert date into required format
     if isinstance(expected_date, str):
-        expected_date = datetime.strptime(expected_date, "%d/%m/%Y")
+        expected_date = datetime.strptime(expected_date, "%m/%d/%Y")
 
     # IST date and time
-    mmdate = expected_date.strftime("%m")
-    dddate = expected_date.strftime("%d")
-    yydate = "20" + expected_date.strftime("%y")
+    mmdate, dddate, yydate = expected_date.strftime("%m/%d/%Y").split("/")
 
     print(f"Expected Date: {mmdate}/{dddate}/{yydate}")
 
