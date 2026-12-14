@@ -7,12 +7,12 @@ def test_case_10(my_client):
     save_path = "Reports/TC10_Report.html"
     add_heading(save_path, "NxtMssg TC 10 : Review WEB to POS control file")
 
-    for _ in range(3):
-        my_client.sendKeys("r")
-        time.sleep(0.1)
+    # for _ in range(3):
+    #     my_client.sendKeys("r")
+    #     time.sleep(0.1)
 
-    # my_client.sendKeys("r")
-    # time.sleep(5)
+    my_client.sendKeys("r")
+    time.sleep(2)
 
     my_client.saveScreen(save_path, dataType="txt")
 

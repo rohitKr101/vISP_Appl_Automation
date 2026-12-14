@@ -10,6 +10,7 @@ def test_case_7(my_client):
     add_heading(save_path, "NxtMssg TC 7 : Review POS to WEb log file")
 
     my_client.sendKeys("r")
+    time.sleep(2)
 
     my_client.saveScreen(save_path, dataType="txt")
 

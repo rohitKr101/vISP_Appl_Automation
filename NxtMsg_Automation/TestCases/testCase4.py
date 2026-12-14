@@ -7,6 +7,7 @@ def test_case_4(my_client):
     save_path = "Reports/TC4_Report.html"
     add_heading(save_path, "LNX_Next Messenger_Stop Daemon in LINUX box_TC04")
     my_client.sendKeys("s")
+    time.sleep(2)
 
     my_client.saveScreen(save_path, dataType="txt")
 

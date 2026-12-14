@@ -51,38 +51,38 @@ def main():
         time.sleep(6)
 
         """Uncomment when individual test cases need to be run"""
-        # my_client.sendEnter()
-        # time.sleep(2)
+        my_client.sendEnter()
+        time.sleep(2)
 
         # TC 1 : Check successful login
-        test_case_1(my_client)
+        # test_case_1(my_client)
 
         # TC 2 : Validate 8 Options
-        test_case_2(my_client)
+        # test_case_2(my_client)
 
         # TC 3 : Check Start Daemon Status
-        test_case_3(my_client)
+        # test_case_3(my_client)
 
         # TC 4 : Check Stop Daemon Status
-        test_case_4(my_client)
+        # test_case_4(my_client)
 
         # TC 5 : Check Daemon Status
         test_case_5(my_client)
 
         # TC 6 : List all applications
-        test_case_6(my_client)
+        # test_case_6(my_client)
 
         # TC 7 : Review POS to WEb log file
-        test_case_7(my_client)
+        # test_case_7(my_client)
 
         # TC 8 : Review WEB to POS log file
-        test_case_8(my_client)
+        # test_case_8(my_client)
 
         # TC 9 : Review POS to WEB control file
-        test_case_9(my_client)
+        # test_case_9(my_client)
 
         # TC 10 : Review WEB to POS control file
-        test_case_10(my_client)
+        # test_case_10(my_client)
 
     else:
         print("Mainframe Connection Failed.")

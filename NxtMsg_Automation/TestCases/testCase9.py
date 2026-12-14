@@ -13,6 +13,7 @@ def test_case_9(my_client):
     #     time.sleep(0.1)
 
     my_client.sendKeys("r")
+    time.sleep(2)
 
     my_client.saveScreen(save_path, dataType="txt")
 
