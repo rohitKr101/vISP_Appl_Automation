@@ -59,12 +59,17 @@ def test_case_22(client, username, password):
         time.sleep(2)
         client.saveScreen(file_path, dataType="txt")
 
+        # Select Vendor
         client.sendPF(12)
         time.sleep(2)
         client.saveScreen(file_path, dataType="txt")
 
+        # Accept
         client.sendPF(12)
-        time.sleep(2)
+        while True:
+            time.sleep(1)
+            if "Item Desc" in client.getScreen():
+                break
         client.saveScreen(file_path, dataType="txt")
 
         # Select Tag

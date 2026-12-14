@@ -18,7 +18,7 @@ def test_case_21(client, username, password):
         LOGIN = Login(client, username, password)
         LOGIN.login()
 
-        client.sendText("sudo /bin/su - g06949cp1")
+        client.sendText("sudo /bin/su - g06946cp1")
         client.sendEnter()
         time.sleep(2)
 
@@ -56,7 +56,10 @@ def test_case_21(client, username, password):
         client.saveScreen(file_path, dataType="txt")
 
         client.sendPF(12)
-        time.sleep(2)
+        while True:
+            time.sleep(1)
+            if "Item Desc" in client.getScreen():
+                break
         client.saveScreen(file_path, dataType="txt")
 
         # Select Tag
